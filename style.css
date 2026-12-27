@@ -405,3 +405,14 @@ dialog.arrival{margin: auto auto 15px}
 #walk #slideInfo{bottom:160px;padding:8px 11px}
 }
 @media(max-width:360px){#walk #weather{top:calc(var(--edge) + 100px)}}
+#walk.boarding>div{pointer-events:none;opacity:0}
+#walk .footAction{display:none;position:absolute;touch-action:none}
+@media(pointer:coarse),(max-width:900px){
+ #walk .footAction{display:block;right:17px;min-width:76px;min-height:44px}
+ #walk #jump{bottom:83px;color:var(--gold)}
+ #walk #punch{bottom:29px}
+ #walk:not(.driving) .sprint{right:103px;bottom:29px;min-height:44px}
+ #walk:not(.driving) .walkMap{right:103px;bottom:83px;min-height:44px}
+ #walk:not(.driving) #board{bottom:140px}
+ #walk:not(.driving) #enter{bottom:188px}
+}
