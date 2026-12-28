@@ -691,3 +691,18 @@ html:has(#walk),body:has(#walk){overscroll-behavior:none}
 @media (max-width:680px) and (orientation:portrait){#streetCall{top:calc(max(14px,env(safe-area-inset-top)) + 148px)}}
 @media (max-height:520px){#streetCall{top:53px;width:284px;margin-left:-142px;padding:7px;font-size:12px}#streetCall .face{display:none}}
 #streetPhone .spList .sprite{display:block;width:60px;height:60px;flex:0 0 60px;margin:0;border-radius:11px}
+
+#streetTalk{position:absolute;inset:0;display:grid;align-content:end;justify-items:center;pointer-events:auto;background:linear-gradient(transparent 25%,#070d14a8);padding:0 12px max(5dvh,env(safe-area-inset-bottom));z-index:11}
+#streetTalk article{width:min(94vw,540px);padding:20px 24px;max-height:87dvh;overflow:auto;overscroll-behavior:contain;border-radius:4px;background:#10181df0;border-left:3px solid #ffcc69;color:white;box-shadow:0 8px 36px #0006;backdrop-filter:blur(16px)}
+#streetTalk article b{font:700 16px Unbounded;color:#ffdc91}
+#streetTalk p{white-space:pre-line;font-size:15px;margin:12px 0 16px;line-height:1.55}
+#streetTalk article div{display:flex;flex-wrap:wrap;gap:8px}
+#streetTalk button{border:1px solid #ffffff3d;border-radius:5px;padding:8px 12px;min-height:44px;background:#ffffff0b;font-size:14px}
+#streetTalk button:first-child{background:#ffcb60;color:#13181e}
+#streetTalk button:hover{border-color:#ffcb60}
+#walk:has(#streetTalk:not([hidden])) .streetHud{opacity:0}
+#streetPhone .spHome .spList+.spList{margin-top:9px}
+#streetPhone .spHome .spGrid{margin:19px -4px;row-gap:15px}
+@media (max-height:530px){#streetTalk article{padding:10px 16px}#streetTalk p{margin:7px 0 10px;font-size:13px}#streetTalk button{min-height:38px}}
+
+.streetHud.chatting #enter,.streetHud.chatting #board,.streetHud.chatting #subtitle,.streetHud.chatting .target,.streetHud.chatting .quick,.streetHud.chatting #stick,.streetHud.chatting #punch,.streetHud.chatting #jump{visibility:hidden}
