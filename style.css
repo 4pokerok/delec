@@ -706,3 +706,14 @@ html:has(#walk),body:has(#walk){overscroll-behavior:none}
 @media (max-height:530px){#streetTalk article{padding:10px 16px}#streetTalk p{margin:7px 0 10px;font-size:13px}#streetTalk button{min-height:38px}}
 
 .streetHud.chatting #enter,.streetHud.chatting #board,.streetHud.chatting #subtitle,.streetHud.chatting .target,.streetHud.chatting .quick,.streetHud.chatting #stick,.streetHud.chatting #punch,.streetHud.chatting #jump{visibility:hidden}
+.streetHud #guard{position:absolute;right:calc(var(--right) + 129px);bottom:calc(var(--bottom) + 5px);width:56px;height:56px}
+.streetHud.chatting #guard,.streetHud.chatting .duel{visibility:hidden}
+.streetHud .duel{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);left:50%;transform:translateX(-50%);display:flex;gap:14px;color:#fff;font-size:12px;line-height:1.55;text-shadow:0 1px 3px #000;pointer-events:none}
+.streetHud .duel[hidden]{display:none}
+.duel div{width:clamp(74px,13vw,148px);background:linear-gradient(transparent calc(100% - 5px),#151716b8 0)}
+.duel div:last-child{text-align:right}
+.duel i{display:block;height:5px;background:#a5e5bb;transform-origin:left;transition:transform .13s}
+.duel div:last-child i{background:#ff9978;transform-origin:right}
+@media(max-width:620px){.streetHud .duel{top:calc(var(--top) + 52px);left:calc(var(--left) + var(--dia) + 10px);transform:none;gap:8px;font-size:11px}}
+@media(max-width:348px) and (orientation:portrait){.streetHud #guard{right:calc(var(--right) + 78px);bottom:calc(var(--bottom) + 77px);width:48px;height:48px}}
+@media(max-height:460px){.streetHud #guard{right:calc(var(--right) + 130px);bottom:var(--bottom)}}
