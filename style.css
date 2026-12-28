@@ -326,17 +326,17 @@ dialog.arrival{margin: auto auto 15px}
 @media(max-width:680px) and (max-height:520px){
 .routeLabel{top:auto;bottom:115px}
 }
-#walk{position:fixed;inset:0;touch-action:none;user-select:none;background:#171d29;z-index:20}
+#walk{position:fixed;inset:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#171d29;z-index:20}
 #walk canvas{display:block;cursor:grab}
 #walk canvas:active{cursor:grabbing}
-.walkTitle,.walkBar,.poseBar,.walkHelp,.walkMap,#enter,#stick,.sprint{position:absolute;display:flex;align-items:center;gap:12px}
+.walkTitle,.walkBar,.poseBar,.walkHelp,.walkMap,#enter,#stick{position:absolute;display:flex;align-items:center;gap:12px}
 #walk .glass{padding:12px 18px;font-size:15px}
 .walkTitle{top:var(--edge);left:var(--edge)}
 .walkBar{top:var(--edge);right:var(--edge)}
 .walkMap{bottom:var(--edge);left:var(--edge)}
 .walkHelp,.poseBar{bottom:var(--edge);left:50%;transform:translateX(-50%);white-space:nowrap}
 #enter{bottom:calc(68px + var(--edge));left:50%;transform:translateX(-50%);white-space:nowrap}
-#stick,.sprint{display:none}
+#stick{display:none}
 .poseBar button{padding:6px 12px}
 @media(pointer:coarse),(max-width:900px){
 #walk .glass{padding:9px 10px;font-size:13px;border-radius:12px}
@@ -344,10 +344,7 @@ dialog.arrival{margin: auto auto 15px}
 .walkTitle{max-width:44vw}
 .walkBar,.poseBar{gap:4px}
 .poseBar button{padding:5px 7px}
-.sprint{display:flex;bottom:40px;right:26px}
 .walkMap{left:auto;right:26px;bottom:94px}
-#stick{display:grid;place-items:center;left:22px;bottom:28px;width:109px;height:109px;border-radius:50%;border:2px solid #fff9;background:#10152266;touch-action:none}
-#stick i{width:46px;height:46px;border-radius:50%;background:#ffcf40;pointer-events:none}
 #enter{bottom:157px}
 }
 @media(max-width:680px){
@@ -420,40 +417,79 @@ dialog.arrival{margin: auto auto 15px}
 .pauseGrid small{opacity:.72}
 .pauseGrid aside div{display:flex;align-items:center;font-size:14px;padding:6px 0}
 #walk .streetHud #stick{display:none}
+html:has(#walk),body:has(#walk){overscroll-behavior:none}
+#walk>canvas,#walk .padIcon,#walk #stick,#walk .touchDrive,#walk .walkMap{touch-action:none}
+#walk #pauseSheet{touch-action:pan-y;overscroll-behavior:contain}
+#walk .touchDrive button,#walk .padIcon{transition:none;-webkit-user-select:none}
+#walk .touchDrive button:active,#walk .padIcon:active{transform:none}
+#walk .touchDrive button svg,#walk .touchDrive button i,#walk .padIcon svg,#walk #stick>*{pointer-events:none}
 @media (pointer:coarse),(max-width:900px){
- .streetHud{--inset:16px;--dia:clamp(89px,23vw,126px)}
- .streetHud .walkMap{top:var(--inset);bottom:auto}
+ .streetHud{--inset:clamp(12px,4vw,25px);--dia:clamp(82px,min(23vw,25vh),118px);
+  --left:max(var(--inset),env(safe-area-inset-left));--right:max(var(--inset),env(safe-area-inset-right));
+  --top:max(12px,env(safe-area-inset-top));--bottom:max(clamp(20px,4vh,36px),calc(env(safe-area-inset-bottom) + 8px));
+  --glass:linear-gradient(164deg,#333d46ab,#0b1118bf);--pad:clamp(136px,40vw,175px);
+  --ph:clamp(70px,min(24vh,23vw),94px);--steer-width:clamp(132px,40vw,190px)}
+ .streetHud .walkMap{top:var(--top);bottom:auto;left:var(--left)}
  .streetName{display:none}
- .streetHud .quick{gap:7px;flex-direction:row-reverse}
- .streetHud .quick .padIcon,.streetHud .padIcon,.streetHud #pause{width:48px;height:48px;display:flex;background:#11171c76;border:1px solid #fff5;backdrop-filter:blur(6px);border-radius:50%;touch-action:none}
- .streetHud .padIcon.pressed,.streetHud .padIcon:active{background:#ffcb5c;color:#15171a}
- .streetHud #board,.streetHud #enter,.driving .streetHud #enter:not([hidden]){display:flex;top:auto;bottom:160px;left:auto;right:var(--inset)}
- .streetHud #board:not([hidden])+#enter{top:auto;bottom:210px}
+ .streetHud .quick{top:var(--top);right:var(--right);gap:7px;flex-direction:row-reverse}
+ .streetHud .quick .padIcon,.streetHud .padIcon,.streetHud #pause{width:46px;height:46px;display:flex;background:var(--glass);border:1px solid #fff5;border-radius:50%;box-shadow:0 2px 6px #0002}
+ .streetHud .padIcon.held,.streetHud .quick .padIcon:active{background:#ffcf61;color:#161b20}
+ .streetHud #board,.streetHud #enter,.driving .streetHud #enter:not([hidden]){display:flex;top:auto;bottom:calc(var(--bottom) + 139px);left:auto;right:var(--right);min-height:44px;max-width:62vw;white-space:normal;line-height:1.2;background:#10171ecc;border-radius:22px;border:1px solid #fff4}
+ .driving .streetHud #enter:not([hidden]){top:calc(var(--top) + 54px);bottom:auto;min-width:80px}
+ .streetHud #board:not([hidden])+#enter{top:auto;bottom:calc(var(--bottom) + 190px)}
  .streetHud #board kbd{display:none}
- #walk:not(.driving) .streetHud #stick{display:grid;left:25px;bottom:26px;background:#12202850}
- .streetHud #jump,.streetHud #sprint,.streetHud #punch{position:absolute;right:17px;bottom:28px;width:57px;height:57px}
- .streetHud #jump{bottom:93px}
- .streetHud #sprint{right:84px}
- .streetHud .touchDrive{display:flex;gap:8px;position:absolute;bottom:25px;left:var(--inset);right:var(--inset)}
- .touchDrive .padIcon{width:clamp(46px,15vw,70px);height:clamp(46px,15vw,70px)}
- .touchDrive #brake{margin-left:auto}
- .touchDrive #gas{color:#ffe598}
- .tach{bottom:95px;right:var(--inset)}
+ #walk:not(.driving) .streetHud #stick{display:grid;place-items:center;position:absolute;left:var(--left);bottom:var(--bottom);width:clamp(116px,32vw,145px);aspect-ratio:1;border:1.5px solid #fff7;border-radius:50%;background:radial-gradient(circle,#fff1 44%,#ffffff44 45%,transparent 47%),#08121c54}
+ #stick i,.steering i{display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff1c8,#ffc553);color:#322617;border:1px solid #fff9;box-shadow:0 2px 9px #0005,inset 0 -2px 2px #b5792844;pointer-events:none}
+ #stick i{width:39%;aspect-ratio:1;z-index:1}
+ #stick svg{position:absolute;top:3%;color:white}
+ #stick.running{box-shadow:inset 0 0 16px #ffcd5b88;border-color:#ffdc81!important}
+ .streetHud #jump,.streetHud #punch{position:absolute;width:68px;height:68px;right:var(--right);bottom:calc(var(--bottom) + 60px)}
+ .streetHud #punch{right:calc(var(--right) + 56px);bottom:var(--bottom)}
+ .streetHud :is(#jump,#punch) svg{width:28px;height:28px}
+ .streetHud .touchDrive{display:contents}
+ .steering,.pedals{position:absolute;bottom:var(--bottom);pointer-events:auto}
+ .steering,.streetHud .pedals button{background:var(--glass);border:1px solid #fff6;box-shadow:0 3px 8px #0002,inset 0 1px 1px #fff1}
+ .steering{left:var(--left);display:flex;align-items:center;width:var(--steer-width);height:clamp(66px,18vw,82px);border-radius:50px}
+ .steering i{position:absolute;left:50%;width:32%;aspect-ratio:1;transform:translateX(calc(-50% + var(--shift,0px)));z-index:1}
+ .steering .wheel{width:73%;height:73%}
+ .streetHud .steering .padIcon{width:50%;height:100%;border:0;background:none;box-shadow:none;padding-right:16%}
+ .streetHud .steering #right{padding:0 0 0 16%}
+ .steering button svg{width:30px;height:30px}
+ .steering .pressed{color:#ffdc83}
+ .pedals{right:var(--right);width:var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .streetHud .pedals button{border-radius:21px;height:var(--ph);display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:clamp(10px,2.7vw,12px);letter-spacing:.04em;text-transform:uppercase;touch-action:none;line-height:1}
+ .pedals #brake{grid-column:span 2;height:46px;font-size:12px;border-radius:25px}
+ .pedals #brake span{display:flex;align-items:center;gap:7px;pointer-events:none}
+ .pedals #brake span+span,.pedals.accelerating #brake span:first-child{display:none}
+ .pedals.accelerating #brake span+span{display:flex}
+ .pedals button i{border-radius:3px;width:28px;height:38%;background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 8px)}
+ .pedals #gas{color:#ffdc89;border-color:#ffdf8dbb;background:linear-gradient(150deg,#6e542edb,#151917d9);font-size:13px}
+ .pedals #reverse i{height:26%;width:36px;background:repeating-linear-gradient(0deg,#ffb1a1 0 4px,transparent 4px 8px);border-radius:1px}
+ .streetHud .pedals button.pressed,.streetHud .pedals #gas.pressed{background:#ffd269;color:#211912}
+ .streetHud .pedals #reverse.pressed{background:#e8745d;color:#181313}
+ .streetHud .pedals #reverse.pressed i{background:repeating-linear-gradient(0deg,currentColor 0 4px,transparent 4px 8px)}
+ .tach{bottom:calc(var(--bottom) + clamp(66px,18vw,82px) + 14px);right:auto;left:var(--left);gap:7px}
  .tach strong{font-size:32px}
- .streetHud #slideInfo{right:auto;left:var(--inset);bottom:108px;font-size:12px}
- .streetHud .target{top:calc(20px + var(--dia));font-size:14px}
- .streetHud .notice{top:36%}
+ .streetHud #slideInfo{bottom:calc(var(--bottom) + var(--ph) + 67px);left:50%;right:auto;transform:translateX(-50%);width:max-content;font-size:12px;min-height:34px}
+ .streetHud .target{top:calc(var(--top) + var(--dia) + 10px);font-size:14px}
+ .streetHud .notice{top:30%}
  .pauseGrid{grid-template-columns:1fr}
  .pauseGrid aside{display:none}
+ .pausePanel{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:var(--bottom)}
 }
 @media (pointer:coarse){
  .pauseGrid #mouseLook,.pauseGrid small{display:none}
 }
-@media(max-height:460px){
- .streetHud{--dia:80px}
+@media(max-height:500px) and (min-width:550px){
+ .streetHud{--dia:76px;--inset:18px;--pad:151px;--steer-width:161px;--ph:68px;--bottom:max(15px,calc(env(safe-area-inset-bottom) + 5px))}
  .streetHud .target{top:14px}
  .streetHud .hint{font-size:12px}
- .streetHud .quick .padIcon,.streetHud #pause{width:39px;height:39px}
+ .streetHud .quick .padIcon,.streetHud #pause{width:43px;height:43px}
+ .streetHud #slideInfo{bottom:var(--bottom);max-width:36vw}
+ .driving .streetHud #enter:not([hidden]){top:calc(var(--top) + 51px)}
+ .steering{height:66px}
+ .tach{bottom:calc(var(--bottom) + 77px)}
+ .streetHud #board:not([hidden])+#enter{bottom:calc(var(--bottom) + 139px);right:calc(var(--right) + 134px)}
 }
 .streetHud #subtitle{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);padding:7px 13px;color:#fff;text-align:center;background:#101419ac;font-weight:800;text-shadow:0 1px 3px #000;max-width:44%;font-size:clamp(14px,1.3vw,19px)}
 .streetHud .notice{text-align:center;width:min(78%,540px)}
@@ -563,4 +599,35 @@ dialog.arrival{margin: auto auto 15px}
  .readings div,.vehicleHealth button{padding:4px 2px}
  .carDrawing svg{height:64vh}
  .vehicleHealth nav{margin-top:10px}
+}
+
+.guidance{align-items:start}
+.cityChart{display:grid;justify-items:center;gap:6px;position:sticky;top:10px}
+.cityChart button{padding:9px 13px;color:#ffe099;background:#121a20cb;border-radius:4px;justify-content:center;min-height:42px}
+.cityChart small{text-align:center;color:#fff9;font-size:12px}
+#walk .cityChart canvas{cursor:crosshair;touch-action:manipulation}
+@media(max-width:680px){
+ .cityChart{grid-row:1;position:static}
+ #walk .cityChart canvas{width:min(36vh,100%)}
+ .guidance nav button{min-height:42px}
+}
+@media(max-height:500px) and (min-width:681px){
+ #walk .cityChart canvas{width:min(75vh,100%)}
+ .cityChart small{display:none}
+}
+@media (max-width:365px){
+ .streetHud #slideInfo{bottom:calc(var(--bottom) + 146px)}
+}
+
+#pauseSheet{z-index:5}
+#walk .streetHud:has(#pauseSheet:not([hidden])) :is(.steering,.pedals,#stick){visibility:hidden}
+@media (max-height:500px) and (min-width:681px){
+ .pausePanel:has(.guidance:not([hidden])){padding:10px 0}
+ .pausePanel:has(.guidance:not([hidden])) h2{margin:0 0 7px;font-size:26px}
+ #walk .cityChart canvas{width:min(calc(100dvh - 118px),100%)}
+ .guidance nav button{min-height:40px}
+}
+@media(pointer:coarse) and (min-width:901px){
+ .pausePanel .pauseGrid{grid-template-columns:1fr}
+ .pausePanel .pauseGrid aside{display:none}
 }
