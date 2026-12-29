@@ -1,8 +1,0 @@
-Москва • Улицы, контуры зданий, водоёмы и объекты
-© OpenStreetMap contributors. https://www.openstreetmap.org/copyright
-The derived databases moscow.bin and lanes.bin are made available under
-the Open Database License (ODbL) v1.0, https://opendatacommons.org/licenses/odbl/1-0/
-Source extract from BBBike, https://download.bbbike.org/osm/bbbike/Moscow/
-Both files are UTF-8 JSON compressed with gzip. Each coordinate is a tenth
-of a metre east or south of (55.75395 N, 37.6208 E) unless noted in the code.
-This attribution concerns the map data. Landmark models are game approximations.
